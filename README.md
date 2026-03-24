@@ -8,6 +8,7 @@
 - Адресная строка с поддержкой URL и поисковых запросов.
 - Строка статуса с текущим URL и состоянием загрузки.
 - Сборка Windows `.exe` инсталляторов (онлайн и офлайн).
+- Автопубликация `setup.exe` файлов в GitHub Release.
 
 ## Запуск
 
@@ -45,6 +46,18 @@ npm run build:win-online
 ```bash
 npm run build:win
 ```
+
+## Публикация setup.exe в GitHub Release
+
+В репозитории добавлен workflow `.github/workflows/release-windows-installers.yml`.
+
+Как использовать:
+
+1. Создайте тег и GitHub Release (тип события `published`).
+2. GitHub Actions на `windows-latest` соберёт:
+   - офлайн `Setup*.exe`;
+   - онлайн `Web Setup*.exe`.
+3. Оба `.exe` автоматически прикрепятся к этому Release.
 
 ## Кастомный URL для загрузки Chromium
 
