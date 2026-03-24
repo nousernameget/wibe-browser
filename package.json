@@ -5,11 +5,14 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "check": "node --check main.js && node --check preload.js && node --check renderer.js && node --check scripts/download-chromium.js",
+    "check": "node --check main.js && node --check preload.js && node --check renderer.js && node --check scripts/download-chromium.js && node --check scripts/compile-all.js",
     "download:chromium": "node scripts/download-chromium.js",
     "build:win-offline": "npm run download:chromium && electron-builder --win nsis --x64",
     "build:win-online": "electron-builder --win nsis-web --x64",
-    "build:win": "npm run build:win-offline && npm run build:win-online"
+    "build:win": "npm run build:win-offline && npm run build:win-online",
+    "compile": "node scripts/compile-all.js all",
+    "compile:offline": "node scripts/compile-all.js offline",
+    "compile:online": "node scripts/compile-all.js online"
   },
   "devDependencies": {
     "adm-zip": "^0.5.16",
