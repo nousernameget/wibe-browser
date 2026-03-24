@@ -1,0 +1,68 @@
+{
+  "name": "wibe-browser",
+  "version": "1.1.0",
+  "description": "Минимальный браузер на базе Chromium (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check renderer.js && node --check scripts/download-chromium.js && node --check scripts/compile-all.js",
+    "download:chromium": "node scripts/download-chromium.js",
+    "build:win-offline": "npm run download:chromium && electron-builder --win nsis --x64",
+    "build:win-online": "electron-builder --win nsis-web --x64",
+    "build:win": "npm run build:win-offline && npm run build:win-online",
+    "compile": "node scripts/compile-all.js all",
+    "compile:offline": "node scripts/compile-all.js offline",
+    "compile:online": "node scripts/compile-all.js online"
+  },
+  "devDependencies": {
+    "adm-zip": "^0.5.16",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.wibe.browser",
+    "productName": "Wibe Browser",
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "styles.css",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "extraResources": [
+      {
+        "from": "build/chromium",
+        "to": "chromium",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis-web",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "build/nsis-installer.nsh"
+    }
+  }
+}
